@@ -103,6 +103,10 @@ Symbol
  var 키워드를 사용하여 선언한 변수는 중복 선언이 가능하기 때문에 위의 코드는 문법적으로 문제가 없다.
  ①에서 변수 foo는 아직 선언되지 않았으므로 ReferenceError:foo is not defined가 발생할 것을 기대했겠지만 콘솔에는 undefined가 출력된다.
  이것은 다른 C-family 언어와는 차별되는 자바스크립트의 특징으로 모든 선언문은 호이스팅(Hoisting)되기 떄문이다.
+호이스팅이란 var 선언문이나 function 선언문을 해당 Scope의 선두로 옮기는 것을 말한다. 즉 자바스크립트는 코드를 실행하기 전에 var 선언문과 function선언문을 해당 스코프의 맨위로 옮긴다.
+ 변수가 어떻게 생성되며 호이스팅은 어떻게 이루어지는 지 좀더 자세히 살펴보자. 변수는 3단계에 걸쳐 생성된다. 자세한 내용은 Execution Context을 참조하기 바란다.
 
+* 선언단계(Declaration phase)
+변수 객체(Variable Object)에 변수를 등록한다. 이변수 객체는
 
 
