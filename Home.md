@@ -8,6 +8,8 @@ Welcome to the Yeonny wiki!
 
 ***
 
-# [[Java JSP]]
+# [[Java]]
+
+# [[JSP]]
 
 # [[C #]]
