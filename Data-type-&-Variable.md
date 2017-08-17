@@ -109,4 +109,16 @@ Symbol
 * 선언단계(Declaration phase)
 변수 객체(Variable Object)에 변수를 등록한다. 이변수 객체는
 
+* 초기화 단계(Initialization phase)
+변수 객체(variable Object)에 등록된 변수를 메모리에 할당한다. 이 단계에서 변수는 undefined로 초기화된다.
 
+* 할당 단계(Assignment phase)
+undefined로 초기화된 변수에 실제값을 할당한다.
+
+javascript의 변수는 다른 C-family와는 달리 block-level scope를 가지지 않고 function-level scope를 갖는다. 단, ECMAScript 6에서 도입된 let,const 키워드를 사용하면 block-level scope를 사용할 수 있다. 자세한 내용은 Scope를 참조하기 바란다.
+
+* Function-level scope
+함수내에서 선언된 변수는 함수 내에서만 유효하며 함수 외부에서는 참조할 수 없다. 즉, 함수 내부에서 선언한 변수는 지역 변수이며 함수 외부에서 선언한 변수는 모두 전역 변수이다. 
+
+* Block-level scope
+코드 블럭 내에서 선언된 변수는 코드 블럭 내에서만 유효하며 코드 블럭 외부에서는 참조할 수 없다.
