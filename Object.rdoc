@@ -24,4 +24,92 @@
 
 중괄호({})를 사용하여 객체를 생성하는데 {} 내에 아무것도 기술하지 않으면 빈 객체가 생성된다. {} 내에 1개 이상의 프로퍼티 이름(Property name): 프로퍼티 값(Property value)을 기술하면 해당 프로퍼티가 추가된 객체를 생성할 수 있다.
 
+var emptyObject = {};
+console.log(typeof emptyObject); // object
 
+var person = {
+  name: 'Lee',
+  gender: 'male',
+  sayHello: function () {
+    console.log('Hi! My name is ' + this.name);
+  }
+};
+
+console.log(typeof person); // object
+console.log(person); // { name: 'Lee', gender: 'male', sayHello: [Function: sayHello] }
+
+person.sayHello(); // Hi! My name is Lee
+
+객체 리터럴에 의한 객체 생성 방식의 특징은 생성자 함수를 사용한 객체 생성 방식과 달리 new 연산자를 사용할 필요없이 선언과 동시에 인스턴스가 생성된다.
+
+=== Object() 생성자 함수
+new 연산자와 Object() 생성자 함수를 사용하여 빈 객체를 생성할 수 있다. 빈 객체 생성 이후 프로퍼티와 메소드를 추가하여 갹체를 완성하는 방법이다. 
+
+객체의 프로퍼티에 새로운 값을 할당하면 프로퍼티 값은 갱신된다. 객체가 소유하고 있지 않은 프로퍼티에 값을 할당하면 해당 객체에 프로퍼티를 추가하고 값을 할당한다.
+
+// 빈 객체의 생성
+var person = new Object();
+// 프로퍼티 추가
+person.name = 'Lee';
+person.gender = 'male';
+person.sayHello = function () {
+  console.log('Hi! My name is ' + this.name);
+};
+
+console.log(typeof person); // object
+console.log(person); // { name: 'Lee', gender: 'male', sayHello: [Function] }
+
+person.sayHello(); // Hi! My name is Lee
+
+반드시 new 연산자와 Object() 생성자 함수를 사용하여 빈객체를 생성해야 하는 것은 아니다. 객체를 생성하는 방법은 객체 리터럴을 사용하는 것이 더 간편하다.
+
+var person = {};
+person.name = 'Lee';
+person.gender = 'male';
+person.sayHello = function () {
+  console.log('Hi! My name is ' + this.name);
+};
+
+Object() 생성자 함수 방식은 특별한 이유가 없다면 그다지 유용해 보이지 않는다. 하지만 객체 리터럴 방식으로 생성된 객체는 결국 내장(Built-in) 함수인 Object() 생성자 함수로 객체를 생성하는 것을 단순화 시킨 short-hand(축약법)이다. 자바스크립트 엔진은 객체 리터럴로 객체를 생성하는 코드를 만나면 내부적으로 Object() 생성자 함수를 사용하여 객체를 생성한다.
+
+=== 생성자 함수
+객체 리터럴 방식과 Object() 생성자 함수 방식으로 객체를 생성하는 것은 프로퍼티 값만 다른 여러개의 객체 생성에 불편이 있다.동일한 프로퍼티를 갖는 객체임에도 불구하고 매번 같은 프로퍼티를 기술해야한다.
+
+var person1 = {
+  name: 'Lee',
+  gender: 'male',
+  sayHello: function () {
+    console.log('Hi! My name is ' + this.name);
+  }
+};
+
+var person2 = {
+  name: 'Kim',
+  gender: 'female',
+  sayHello: function () {
+    console.log('Hi! My name is ' + this.name);
+  }
+};
+
+생성자 함수를 사용하면 마치 객체를 생성하기 위한 템플릿(클래스)처럼 사용하여 구성이 동일한 객체 여러개를 간편하게 생성할 수 있다.
+
+// 생성자 함수
+function Person(name, gender) {
+  this.name = name;
+  this.gender = gender;
+  this.sayHello = function(){
+    console.log('Hi! My name is ' + this.name);
+  };
+}
+
+// 인스턴스의 생성
+var person1 = new Person('Lee', 'male');
+var person2 = new Person('Kim', 'female');
+
+console.log('person1: ', typeof person1);
+console.log('person2: ', typeof person2);
+console.log('person1: ', person1);
+console.log('person2: ', person2);
+
+person1.sayHello();
+person2.sayHello();
