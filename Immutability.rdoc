@@ -54,3 +54,67 @@ console.log(myName); // Lee
 
 myName = user.name;  // 재할당
 console.log(myName); // Kim
+
+user.name의 값을 변경했지만 변수 myName의 값은 변경되지 않는다. 이는 user.name의 타입 string이 변경 불가능하기 때문이다.
+
+var user1 = {
+  name: 'Lee',
+  address: {
+    city: 'Seoul'
+  }
+};
+
+var user2 = user1; // 변수 user2는 객체 타입이다.
+
+user2.name = 'Kim';
+
+console.log(user1.name); // Kim
+console.log(user2.name); // Kim
+
+위의 경우 객체 user2의 name 프로퍼티에 새로운 값을 할당하면 객체는 변경 불가능한 값이 아니므로 객체 user2는 변경된다. 그런데 변경하지도 않은 객체 user1도 동시에 변경된다. 이는 user1과 user2가 같은 어드레스를 참조하고 있기 떄문이다.
+
+
+== ==  불변 데이터 패턴(immutable data pattern)
+의도하지 않은 객체의 변경이 발생하는 원인의 대다수는 "레퍼런스를 참조한 다른 객체에서 객체를 변경"하기 때문이다. 이 문제의 해결 방법은 비용은 조금 들지만 객체를 불변객체를 만들어 프로퍼티의 변경을 방지하며 객체의 변경이 필요한 경우에는 참조가 아닌 방어적 복사(defensive copy)를 통해 새로운 객체를 생선한 후 변경한다.
+
+이를 정리하면 아래와 같다.
+
+ * 객체의 방어적 복사(defensive copy)
+ Object.assign
+ * 불변객체화를 통한 객체 변경 방지
+ Object.freeze
+
+=== === Object.assign
+Object.assign은 타킷 객체로 소스 객체의 프로퍼티를 복사한다. 이떄 소스 객체의 프로퍼티와 동일한 프로퍼티를 가진 타켓 객체의 프로퍼티들은 소스 객체의 프로퍼티로 덮어쓰기된다. 리턴값으로 타킷 객체를 반환한다. ES6에서 추가된 메소드이며 Internet Explorer는 지원하지 않는다.
+
+// Syntax
+Object.assign(target, ...sources)
+
+// Copy
+const obj = { a: 1 };
+const copy = Object.assign({}, obj);
+console.log(copy); // { a: 1 }
+console.log(obj == copy); // false
+
+// Merge
+const o1 = { a: 1 };
+const o2 = { b: 2 };
+const o3 = { c: 3 };
+
+const merge1 = Object.assign(o1, o2, o3);
+
+console.log(merge1); // { a: 1, b: 2, c: 3 }
+console.log(o1);     // { a: 1, b: 2, c: 3 }, 타겟 객체가 변경된다!
+
+// Merge
+const o4 = { a: 1 };
+const o5 = { b: 2 };
+const o6 = { c: 3 };
+
+const merge2 = Object.assign({}, o4, o5, o6);
+
+console.log(merge2); // { a: 1, b: 2, c: 3 }
+console.log(o4);     // { a: 1 }
+
+
+
